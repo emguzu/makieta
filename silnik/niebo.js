@@ -4,7 +4,7 @@ import * as T from '../lib/three.module.js';
 export const PORY = {
   rano: {az: 52, wys: 27, slonce: [1, .80, .58], moc: 6.4, zenit: [.22, .38, .70], horyzont: [.80, .80, .78], luna: [1.6, 1.15, .7], niebo: .80, eks: .98, odbicie: [.30, .28, .20], chmury: .45, noc: 0},
   poludnie: {az: 62, wys: 50, slonce: [1, .92, .80], moc: 6.6, zenit: [.20, .40, .80], horyzont: [.74, .84, .95], luna: [.7, .7, .6], niebo: .72, eks: .9, odbicie: [.30, .30, .22], chmury: .5, noc: 0},
-  zlota: {az: 28, wys: 13, slonce: [1, .68, .41], moc: 6.4, zenit: [.24, .33, .56], horyzont: [.92, .78, .64], luna: [2.4, 1.4, .7], niebo: .62, eks: 1.38, odbicie: [.30, .22, .13], chmury: .5, noc: .12},
+  zlota: {az: 28, wys: 13, slonce: [1, .68, .41], moc: 6.4, zenit: [.27, .33, .52], horyzont: [1.06, .76, .52], luna: [2.7, 1.45, .62], niebo: .70, eks: 1.38, odbicie: [.30, .22, .13], chmury: .5, noc: .12},
   wieczor: {az: 196, wys: 16, slonce: [.62, .66, .95], moc: .55, zenit: [.075, .125, .30], horyzont: [.34, .28, .33], luna: [.55, .30, .18], niebo: .85, eks: 1.75, odbicie: [.05, .05, .06], chmury: .3, noc: 1}
 };
 export const kierunek = (az, wys, c = new T.Vector3()) => { const a = az * Math.PI / 180, h = wys * Math.PI / 180; return c.set(Math.cos(h) * Math.cos(a), Math.sin(h), -Math.cos(h) * Math.sin(a)); };

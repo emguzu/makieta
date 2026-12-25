@@ -21,8 +21,9 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 .gotowe #zaslona{opacity:0;pointer-events:none}
 #znaczniki{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}
 .zn{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
-.zn i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;pointer-events:auto}.zn i::after{content:"";position:absolute;left:18px;top:18px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(43,38,34,.55),0 1px 5px rgba(0,0,0,.4)}
-.zn span{position:absolute;bottom:11px;left:0;transform:translateX(-50%);white-space:nowrap;padding:3px 8px;border-radius:5px;background:var(--papier);font-size:13px;line-height:1.25;pointer-events:auto;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:opacity .25s}.zn.sam span{opacity:0;pointer-events:none}
+.zn i{position:absolute;left:-22px;top:-22px;width:44px;height:44px}.zn i::after{content:"";position:absolute;left:18px;top:18px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(43,38,34,.55),0 1px 5px rgba(0,0,0,.4)}
+.zn span{position:absolute;bottom:11px;left:0;transform:translateX(-50%);white-space:nowrap;padding:3px 8px;border-radius:5px;background:var(--papier);font-size:13px;line-height:1.25;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:opacity .25s}.zn u{position:absolute;left:0;top:0;height:1px;background:rgba(250,247,242,.85);transform-origin:0 50%;box-shadow:0 0 2px rgba(43,38,34,.6)}.zn.sam u{opacity:0}#licznik{position:fixed;left:50%;top:max(64px,env(safe-area-inset-top));transform:translateX(-50%);padding:4px 10px;border-radius:6px;background:rgba(43,38,34,.82);color:#faf7f2;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none;z-index:5;max-width:92vw}
+.zn.sam span{opacity:0;pointer-events:none}
 #podpis{position:fixed;left:var(--bok);right:var(--bok);top:max(16px,env(safe-area-inset-top));text-align:center;color:#fff;text-shadow:0 1px 2px rgba(30,24,20,.55),0 2px 18px rgba(30,24,20,.55);opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
 .blisko #podpis{opacity:1;transform:none;transition-delay:.55s}
 #nazwa{font:500 30px/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;text-wrap:balance}#opis{font-size:16px;margin-top:3px;text-wrap:balance}
@@ -78,6 +79,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
   <div class="gr" id="miejsca" role="group" aria-label="Miejsca"></div>
 </div>
 <div class="gr rog" id="lewy"><button id="bjesien" aria-pressed="false">Jesień</button></div><div class="gr rog" id="prawy"><button id="bobrot" aria-pressed="true">Obrót</button></div>
+<div id="licznik" hidden></div>
 <div id="wsk">Stuknij dwa razy, żeby wyjść z pokazu</div>
 <div id="zaslona"><b>Ustawiam makietę</b><div id="tor"><div id="pasek"></div></div><div id="stan"></div></div>
 <script type="module">
