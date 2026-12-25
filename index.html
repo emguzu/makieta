@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#a39a90">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Gospodarstwo: makieta</title>
+<style>
+:root{--atrament:#2b2622;--papier:rgba(250,247,242,.86);--linia:rgba(43,38,34,.16);--dol:max(12px,env(safe-area-inset-bottom));--bok:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#a39a90;overflow:hidden;overscroll-behavior:none;font:400 15px/1.35 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:var(--atrament);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:0}
+button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px rgba(43,38,34,.7)}
+#zaslona{position:fixed;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;background:#a39a90;transition:opacity 1.1s ease;z-index:9;text-align:center;padding:24px}
+#zaslona b{font:500 22px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+#tor{width:180px;height:2px;background:rgba(43,38,34,.2);overflow:hidden}#pasek{height:100%;background:var(--atrament);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.jeszcze{min-height:44px;padding:0 18px;border-radius:9px;background:var(--atrament);color:#faf7f2}
+#stan{max-width:32ch;min-height:1.3em;font-size:14px}
+.gotowe #zaslona{opacity:0;pointer-events:none}
+#znaczniki{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}
+.zn{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.zn i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;pointer-events:auto}.zn i::after{content:"";position:absolute;left:18px;top:18px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(43,38,34,.55),0 1px 5px rgba(0,0,0,.4)}
+.zn span{position:absolute;bottom:11px;left:0;transform:translateX(-50%);white-space:nowrap;padding:3px 8px;border-radius:5px;background:var(--papier);font-size:13px;line-height:1.25;pointer-events:auto;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:opacity .25s}.zn.sam span{opacity:0;pointer-events:none}
+#podpis{position:fixed;left:var(--bok);right:var(--bok);top:max(16px,env(safe-area-inset-top));text-align:center;color:#fff;text-shadow:0 1px 2px rgba(30,24,20,.55),0 2px 18px rgba(30,24,20,.55);opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.blisko #podpis{opacity:1;transform:none;transition-delay:.55s}
+#nazwa{font:500 30px/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;text-wrap:balance}#opis{font-size:16px;margin-top:3px;text-wrap:balance}
+#dol{position:fixed;left:0;right:0;bottom:0;padding:0 var(--bok) var(--dol);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;transition:opacity .4s,transform .4s}
+#dol>*{pointer-events:auto}
+.rzad{display:flex;gap:8px;max-width:100%}
+.gr{display:flex;background:var(--papier);border-radius:9px;box-shadow:0 1px 10px rgba(0,0,0,.14);overflow:hidden}
+.gr button{min-height:44px;padding:0 13px;white-space:nowrap;border-right:1px solid var(--linia)}.gr button:last-child{border:0}
+.gr button[aria-pressed=true]{background:var(--atrament);color:#faf7f2}
+#miejsca{position:relative;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;touch-action:pan-x}#miejsca::-webkit-scrollbar{display:none}
+.rog{position:fixed;top:max(12px,env(safe-area-inset-top));transition:opacity .4s}#lewy{left:var(--bok)}#prawy{right:var(--bok)}.pokaz .rog{opacity:0;visibility:hidden}
+@media(max-width:700px) and (orientation:portrait){#podpis{top:calc(max(12px,env(safe-area-inset-top)) + 56px)}}
+@media(hover:hover){.gr button:not([aria-pressed=true]):hover{background:rgba(43,38,34,.09)}}
+#wsk{position:fixed;left:0;right:0;bottom:calc(var(--dol) + 10px);text-align:center;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);opacity:0;transition:opacity .6s;pointer-events:none}
+.pokaz #dol,.pokaz #znaczniki{opacity:0!important;pointer-events:none}.pokaz #dol{transform:translateY(20px);visibility:hidden}.pokaz.wsk #wsk{opacity:1}
+@media(max-width:560px) and (orientation:portrait){.gr button{padding:0 11px;font-size:14px}}
+@media(max-height:480px){#dol{flex-direction:row;justify-content:center;gap:8px}#miejsca{flex:0 1 auto;min-width:0}.rzad{flex:none}.gr button{min-height:40px;padding:0 9px;font-size:13px}#nazwa{font-size:24px}#opis{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#podpis,#dol,#zaslona{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Trójwymiarowa makieta gospodarstwa nad jeziorem"></canvas>
+<div id="znaczniki"></div>
+<div id="podpis" aria-live="polite"><div id="nazwa"></div><div id="opis"></div></div>
+<div id="dol">
+  <div class="rzad">
+    <div class="gr" id="pory" role="group" aria-label="Pora dnia"><button data-p="rano">Rano</button><button data-p="poludnie">Południe</button><button data-p="zlota">Zachód</button><button data-p="wieczor">Wieczór</button></div>
+    <div class="gr"><button id="bpokaz">Pokaz</button></div>
+  </div>
+  <div class="gr" id="miejsca" role="group" aria-label="Miejsca"></div>
+</div>
+<div class="gr rog" id="lewy"><button id="bjesien" aria-pressed="false">Jesień</button></div><div class="gr rog" id="prawy"><button id="bobrot" aria-pressed="true">Obrót</button></div>
+<div id="wsk">Stuknij dwa razy, żeby wyjść z pokazu</div>
+<div id="zaslona"><b>Ustawiam makietę</b><div id="tor"><div id="pasek"></div></div><div id="stan"></div></div>
+<script type="module">
+import {start} from './silnik/obsluga.js';
+start().catch(e => { console.error(e); window.blad = String(e.stack || e); if (window.stracony) return; document.getElementById('stan').textContent = 'Nie udało się otworzyć makiety. Odśwież stronę albo zaktualizuj przeglądarkę.'; });
+</script>
+</body>
+</html>
